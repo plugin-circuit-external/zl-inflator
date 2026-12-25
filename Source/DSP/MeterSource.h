@@ -94,6 +94,15 @@ public:
         lock = false;
     }
 
+    // Takes over what another source has measured, for an editor that runs apart from the processor
+    void setLevels(size_t channel, FloatType rms, FloatType peak, FloatType maxPeak) {
+        if (channel < peakMax.size()) {
+            bufferRMS[channel] = juce::jmax(bufferRMS[channel], rms);
+            bufferPeak[channel] = juce::jmax(bufferPeak[channel], peak);
+            peakMax[channel] = maxPeak;
+        }
+    }
+
     void setDecayRate(float x) {
         decayRate = x;
     }

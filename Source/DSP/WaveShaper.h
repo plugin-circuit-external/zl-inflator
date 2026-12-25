@@ -163,7 +163,7 @@ public:
         for (size_t i = 0; i < numBands - 1; ++i) {
             filters[i].update(overSampleFactor);
         }
-        processorRef->setLatencySamples(static_cast<int>(overSamplers[idxSampler]->getLatencyInSamples()));
+        updateLatency();
     }
 
     void setTypes(size_t type1, size_t type2) {
@@ -264,9 +264,17 @@ public:
                     true);
             overSamplers[i]->initProcessing(spec.maximumBlockSize);
         }
+        updateLatency();
     }
 
 private:
+    // a state may be loaded before the first prepare()
+    void updateLatency() {
+        if (overSamplers[idxSampler] != nullptr) {
+            processorRef->setLatencySamples(static_cast<int>(overSamplers[idxSampler]->getLatencyInSamples()));
+        }
+    }
+
     juce::AudioProcessor *processorRef;
     constexpr static const int numSamplers = 5, numBands = 3;
     std::atomic<double> sampleRate;

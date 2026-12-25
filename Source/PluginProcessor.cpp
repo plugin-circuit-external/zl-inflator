@@ -11,7 +11,9 @@ You should have received a copy of the GNU General Public License along with ZLI
 */
 
 #include "PluginProcessor.h"
+#ifndef ZLINFLATOR_HEADLESS
 #include "PluginEditor.h"
+#endif
 
 //==============================================================================
 ZLInflatorAudioProcessor::ZLInflatorAudioProcessor()
@@ -158,7 +160,11 @@ bool ZLInflatorAudioProcessor::hasEditor() const {
 }
 
 juce::AudioProcessorEditor *ZLInflatorAudioProcessor::createEditor() {
+#ifdef ZLINFLATOR_HEADLESS
+    return nullptr;
+#else
     return new ZLInflatorAudioProcessorEditor(*this);
+#endif
 //    return new juce::GenericAudioProcessorEditor(*this);
 }
 

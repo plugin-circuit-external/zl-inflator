@@ -1,0 +1,5 @@
+Font Awesome Free 5 by @fontawesome - https://fontawesome.com
+License - https://fontawesome.com/license/free (Icons: CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The speaker in the plugin's logo is the icon "volume-up", scaled and put into a frame by the author of ZL Inflator.

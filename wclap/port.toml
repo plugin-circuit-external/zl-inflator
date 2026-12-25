@@ -1,0 +1,30 @@
+title = "ZL Inflator"
+description = "Distortion and saturation to increase loudness"
+authors = ["zsliu98"]
+license = "GPL-3.0-or-later"
+homepage = "https://github.com/ZL-Audio/ZLInflator"
+
+[upstream]
+repository = "https://github.com/ZL-Audio/ZLInflator"
+commit = "ba710ccf12e2284030ad87dc07cdcd791925c6c4"
+changes = "Built for WebAssembly, with the editor as a separate web module."
+
+# From the font's own name table
+[[component]]
+name = "Open Sans"
+kind = "font"
+license = "Apache-2.0"
+url = "https://github.com/googlefonts/opensans"
+copyright = ["Digitized data copyright © 2011, Google Corporation."]
+paths = ["resources/font/OpenSans-SemiBold.ttf"]
+notice = ["resources/font/LICENSE.txt"]
+
+# The README credits it, and the outline is the same
+[[component]]
+name = "Font Awesome Free 5, icon volume-up"
+license = "CC-BY-4.0"
+url = "https://fontawesome.com"
+copyright = ["Fonticons, Inc."]
+note = "the speaker in the plugin's logo"
+paths = ["resources/logo.svg"]
+notice = ["wclap/licenses/font-awesome.txt"]
