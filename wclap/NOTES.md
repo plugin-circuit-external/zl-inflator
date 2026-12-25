@@ -9,7 +9,7 @@ Build: `scripts/build-port.sh ../zl-inflator` in `circuit-forge`. No submodules 
 
 `check-port.sh` passes. Tried by script in the kit's test page, in Chromium, WebKit and Firefox:
 
-- the dials (not the second curve, which its style locks), the four switches, the three menus, a double click that resets a dial
+- the eight dials, the three switches, the three menus, a double click that resets a dial
 - the curve and the meters; a click on a meter resets its peak
 - the colours (double click on the logo) and the size, also after reopening
 - loading a state with the editor open, automation by the host
