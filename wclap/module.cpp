@@ -46,7 +46,10 @@ struct Page final : wclap_juce::PageExtension
         }
 
         const auto levels = takeLevels (static_cast<ZLInflatorAudioProcessor&> (processor));
-        const auto isPlaying = levels.meters[0].rms[0] > -100.0f || levels.meters[1].rms[0] > -100.0f; // the page's meters fall without news
+        auto isPlaying = false; // the page's meters fall without news, also when the levels repeat exactly
+        for (const auto& meter : levels.meters)
+            for (size_t i = 0; i < levels.numChannels; ++i)
+                isPlaying |= meter.rms[i] > -100.0f;
         if (std::exchange (justOpened, false) || isPlaying || levels != sent)
         {
             sent = levels;

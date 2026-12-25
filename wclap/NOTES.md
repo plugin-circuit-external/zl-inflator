@@ -13,7 +13,7 @@ Build: `scripts/build-port.sh ../zl-inflator` in `circuit-forge`. No submodules 
 - the curve and the meters; a click on a meter resets its peak
 - the colours (double click on the logo) and the size, also after reopening
 - loading a state with the editor open, automation by the host
-- editing, resetting peaks and loading a state while the host runs no audio
+- editing, resetting peaks, loading a state and reopening while the host runs no audio
 
 The editor was compared with pictures of the unchanged 0.3.0, drawn natively with its own JUCE 7.0.9. The README's picture is of an
 older version without Auto Gain. All parts are there; the text is a little lighter.
@@ -25,7 +25,6 @@ styles, every oversampling with and without band split, automation, mono and ste
 
 - The original keeps colours and size in a file for all its instances, not in the state. Here they are kept as long as the plugin is
   loaded, and beyond that only if the host gives the plugin a folder.
-- Reopened while the host runs no audio, the editor may have its first colours and size until audio runs again.
 - Changing the oversampling changes the latency: a host may restart the plugin, which can interrupt the sound for a moment.
 - As in the original, band split with oversampling has its two frequencies too high once the plugin has been restarted (or its
   project loaded), by up to the oversampling's factor: `prepare()` gives the filters the rate without oversampling. Choosing the
